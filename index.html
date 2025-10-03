@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ELTX — Where Web3 Meets Real Yield</title>
+  <meta name="description" content="ELTX is a token trading exclusively on decentralized exchanges with a transparent treasury and yield distribution.">
+  <!-- Preconnect to fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset and basic styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0D12;
+      color: #E8ECF1;
+      line-height: 1.5;
+    }
+    a {
+      color: #5AA2FF;
+      text-decoration: none;
+    }
+    /* Header navigation */
+    header {
+      width: 100%;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+    nav a {
+      margin-left: 1rem;
+      font-weight: 500;
+    }
+    /* Buttons */
+    .btn {
+      background: #5AA2FF;
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background: #3B89E9;
+    }
+    /* Layout sections */
+    .section {
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    /* Hero section with subtle gradient */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at top left, rgba(90, 162, 255, 0.3), transparent 70%) no-repeat;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+    .hero .cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    /* Badges for chain info */
+    .badge {
+      margin-top: 1.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      display: inline-block;
+    }
+    /* Section headings */
+    .section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    /* About list */
+    .about ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .about li {
+      margin-bottom: 0.5rem;
+    }
+    /* Roadmap styling */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .roadmap-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .roadmap-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+    /* FAQ style */
+    .faq-item {
+      margin-bottom: 1rem;
+    }
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      background: rgba(255,255,255,0.05);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+    }
+    .faq-item p {
+      padding: 0.75rem 1rem 1rem 1rem;
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 0 6px 6px;
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.02);
+    }
+    .social a {
+      margin: 0 0.5rem;
+    }
+    /* Responsive typography */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- Logo replaced with inline image for a polished look -->
+    <div class="logo">
+      <!-- Embedded base64 logo (60px width for lightweight file size) -->
+      <img src="data:image/png;base64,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" alt="ELTX logo" style="height:40px; width:auto;" />
+    </div>
+    <nav>
+      <a href="#trade">Trade</a>
+      <a href="#about">About</a>
+      <a href="#treasury">Treasury</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <section class="hero section">
+    <h1>ELTX — Where Web3 Meets Real Yield</h1>
+    <p>ELTX is a simple token traded exclusively on decentralized exchanges. It is backed by a transparent treasury that invests, generates returns, and redistributes value through staking rewards and buybacks.</p>
+    <div class="cta">
+      <a class="btn" href="https://app.uniswap.org/#/swap?outputCurrency=0x1D8c1B91956E85F7CB1f2753E6226b93e5101A6c" target="_blank" rel="noopener">Trade on Uniswap</a>
+      <a class="btn" href="#treasury">View Treasury</a>
+    </div>
+    <div class="badge">
+      <strong>Ethereum:</strong>
+      <span id="ethAddress">0x1D8c1B91956E85F7CB1f2753E6226b93e5101A6c</span>
+      <button onclick="copyToClipboard('0x1D8c1B91956E85F7CB1f2753E6226b93e5101A6c')" style="margin-left: 8px; background:none; border:none; color:#5AA2FF; cursor:pointer;">Copy</button>
+      &nbsp;|&nbsp;
+      <a href="https://etherscan.io/address/0x1D8c1B91956E85F7CB1f2753E6226b93e5101A6c" target="_blank" rel="noopener">Etherscan</a>
+      &nbsp;|&nbsp;
+      <a href="https://ethscanner.io/address/0x1d8c1b91956e85f7cb1f2753e6226b93e5101a6c" target="_blank" rel="noopener">Ethscanner</a>
+    </div>
+    <div class="badge">
+      <strong>Solana:</strong>
+      <span id="solAddress">HL2tm9Xp8yRNr5tSonu2HGn9JKzQrLeke4PTVBQyaCGC</span>
+      <button onclick="copyToClipboard('HL2tm9Xp8yRNr5tSonu2HGn9JKzQrLeke4PTVBQyaCGC')" style="margin-left: 8px; background:none; border:none; color:#5AA2FF; cursor:pointer;">Copy</button>
+      &nbsp;|&nbsp;
+      <a href="https://jup.ag/tokens/HL2tm9Xp8yRNr5tSonu2HGn9JKzQrLeke4PTVBQyaCGC" target="_blank" rel="noopener">Jup</a>
+      &nbsp;|&nbsp;
+      <a href="https://www.orca.so/pools/9JotmGt6n9Yzyww327CfYHWEXRzMnjJT2wRYWMRaA6Jd" target="_blank" rel="noopener">Orca Pool</a>
+    </div>
+  </section>
+
+  <!-- Trade section: embedded Uniswap swap for direct token swapping -->
+  <section id="trade" class="trade section">
+    <h2>Trade ELTX</h2>
+    <p>Swap ELTX directly through the embedded Uniswap interface below. Connect your wallet and trade securely without leaving the page.</p>
+    <iframe
+      src="https://app.uniswap.org/#/swap?outputCurrency=0x1D8c1B91956E85F7CB1f2753E6226b93e5101A6c&theme=dark"
+      height="660"
+      width="100%"
+      style="border:0; margin:0 auto; border-radius:10px; max-width:960px; min-width:300px;"
+      title="Swap ELTX on Uniswap"
+      loading="lazy"
+      allow="clipboard-write; fullscreen" >
+    </iframe>
+  </section>
+
+  <section id="about" class="about section">
+    <h2>About ELTX</h2>
+    <p>ELTX is designed to bridge DeFi and real returns. The token is capped and minted only once. The treasury invests in a diversified portfolio of assets, and part of the profits are used to reward stakers and support the token via buybacks.</p>
+    <ul>
+      <li>Traded only on DEXs for true decentralization.</li>
+      <li>Transparent on-chain treasury.</li>
+      <li>No promises of returns; participation is at your own discretion.</li>
+      <li>Staking coming soon — earn rewards from treasury profits.</li>
+    </ul>
+  </section>
+
+  <section id="treasury" class="treasury section">
+    <h2>Treasury</h2>
+    <p>ELTX’s treasury is publicly visible on-chain. It holds the assets invested on behalf of the community. A portion of the returns will be used for staking rewards and buyback &amp; burn. Check the wallet activity via the explorers below.</p>
+    <p><strong>Treasury Address:</strong> <span id="treasuryAddress">0xYOURTREASURYADDRESS</span>
+      <button onclick="copyToClipboard('0xYOURTREASURYADDRESS')" style="margin-left: 8px; background:none; border:none; color:#5AA2FF; cursor:pointer;">Copy</button>
+    </p>
+    <p>
+      <a href="https://etherscan.io/address/0xYOURTREASURYADDRESS" target="_blank" rel="noopener">Etherscan (Ethereum)</a>
+      &nbsp;|&nbsp;
+      <a href="#" target="_blank" rel="noopener">Explorer (Solana)</a>
+    </p>
+  </section>
+
+  <section id="roadmap" class="roadmap section">
+    <h2>Roadmap</h2>
+    <div class="roadmap-grid">
+      <div class="roadmap-card">
+        <h3>Q4 2025</h3>
+        <p>Token launch on DEX, initial liquidity provision, and listing on explorers.</p>
+      </div>
+      <div class="roadmap-card">
+        <h3>Q1 2026</h3>
+        <p>Deploy treasury contract, establish governance mechanisms, and publish investment strategy.</p>
+      </div>
+      <div class="roadmap-card">
+        <h3>Q2 2026</h3>
+        <p>Launch staking contract and start distributing rewards from treasury profits.</p>
+      </div>
+      <div class="roadmap-card">
+        <h3>Q3 2026</h3>
+        <p>Introduce community dashboard with real-time treasury data, expand to cross-chain ecosystems.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq section">
+    <h2>FAQ</h2>
+    <details class="faq-item">
+      <summary>Where can I trade ELTX?</summary>
+      <p>You can trade ELTX on decentralized exchanges. At launch, it will be listed on Uniswap (Ethereum) and other DEXs. You can also use the swap link at the top of this page.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What is the treasury and how does it work?</summary>
+      <p>The treasury accumulates assets invested from our capital allocation. Profits generated are partially used to reward stakers and support the token via buybacks. You can monitor the treasury address on-chain.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How are rewards distributed?</summary>
+      <p>Rewards will be distributed through a staking contract. When the staking pool is live, holders can lock their ELTX and earn periodic distributions funded by treasury profits.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is there a maximum supply?</summary>
+      <p>Yes. ELTX is fully minted at launch with a fixed supply. No additional tokens will be minted in the future.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are there any risks?</summary>
+      <p>Participating in DeFi carries risk, including smart contract vulnerabilities and market volatility. ELTX does not guarantee any return. Conduct your own research before trading or staking.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is ELTX available worldwide?</summary>
+      <p>Some jurisdictions may restrict access to DeFi. Please consult your local regulations before purchasing or participating in ELTX staking.</p>
+    </details>
+  </section>
+
+  <footer>
+    <div class="social">
+      <a href="#" target="_blank" rel="noopener">Twitter</a> |
+      <a href="#" target="_blank" rel="noopener">Telegram</a> |
+      <a href="#" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p>© ELTX — This content is for informational purposes only and does not constitute financial advice.</p>
+  </footer>
+
+  <script>
+    /**
+     * Copy the provided text to the user's clipboard.
+     * @param {string} text - The text to copy
+     */
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(function() {
+        alert('Copied: ' + text);
+      }, function(err) {
+        console.error('Could not copy text: ', err);
+      });
+    }
+  </script>
+</body>
+</html>
